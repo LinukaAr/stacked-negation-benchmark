@@ -78,7 +78,7 @@ def summarize(raw=RESULTS / "raw"):
 
 
 def write_summary(report, directory=RESULTS):
-    (directory / "summary.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    (directory / "summary.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
     rows = [dict(model=m, **row) for m, result in report["models"].items() for row in result["by_level"]]
     with (directory / "summary.csv").open("w", newline="", encoding="utf-8") as out:
         writer = csv.DictWriter(out, fieldnames=rows[0].keys(), lineterminator="\n")
