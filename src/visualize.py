@@ -33,11 +33,17 @@ def percent_axis(ax, axis):
 
 
 def stacking(report):
+    models = report["models"]
+    subtitle = "Ten replies per model at each level."
+    if len(models) > 1:
+        subtitle += " Markers are offset horizontally to show ties."
     fig, ax = canvas("Constraint stacking vs compliance",
-                     "Ten replies per model at each level. Markers are offset horizontally to show ties.", 5.2)
+                     subtitle, 5.2)
     fig.subplots_adjust(bottom=0.24)
-    for (model, name), offset, marker, style in zip(MODELS.items(), [-0.08, 0, 0.08],
-                                                    ["o", "s", "^"], ["-", "--", "-."]):
+    for i, model in enumerate(models):
+        name = MODELS[model]
+        offset = 0.08 * (i - (len(models) - 1) / 2)
+        marker, style = [("o", "-"), ("s", "--"), ("^", "-.")][i]
         rows = report["models"][model]["by_level"]
         ax.plot([r["level"] + offset for r in rows], [r["hsr_percent"] for r in rows],
                 marker=marker, linestyle=style, markersize=7, linewidth=2,
@@ -52,8 +58,9 @@ def stacking(report):
 def performance(report):
     fig, ax = canvas("Overall model performance", "Hard Satisfaction Rate across all 50 replies per model.")
     fig.subplots_adjust(left=0.22)
-    values = [report["models"][m]["overall"]["hsr_percent"] for m in MODELS]
-    bars = ax.barh(list(MODELS.values()), values, color=[COLORS[m] for m in MODELS], height=0.53)
+    models = report["models"]
+    values = [result["overall"]["hsr_percent"] for result in models.values()]
+    bars = ax.barh([MODELS[m] for m in models], values, color=[COLORS[m] for m in models], height=0.53)
     ax.bar_label(bars, labels=[f"{v:g}%" for v in values], padding=7, weight="bold", color=INK)
     ax.invert_yaxis()
     percent_axis(ax, "x")
@@ -65,16 +72,17 @@ def heatmap(report):
     fig, ax = canvas("Constraint failures by model",
                      "Share of replies failing a rule among those where that rule was active.", 4.6)
     fig.subplots_adjust(left=0.21, right=0.97, bottom=0.24, top=0.73)
-    cells = [[report["models"][m]["constraint_failures"][rule]["percent"] for rule in LABELS] for m in MODELS]
+    models = report["models"]
+    cells = [[result["constraint_failures"][rule]["percent"] for rule in LABELS] for result in models.values()]
     image = ax.imshow(cells, cmap="Blues", vmin=0, vmax=100, aspect="auto")
     for y, row in enumerate(cells):
         for x, value in enumerate(row):
             ax.text(x, y, f"{value:.1f}%", ha="center", va="center", weight="bold",
                     color="white" if value >= 55 else INK)
     ax.set(xticks=range(len(LABELS)), xticklabels=LABELS.values(),
-           yticks=range(len(MODELS)), yticklabels=MODELS.values())
+           yticks=range(len(models)), yticklabels=[MODELS[m] for m in models])
     ax.spines[:].set_visible(False)
-    for label, model in zip(ax.get_yticklabels(), MODELS):
+    for label, model in zip(ax.get_yticklabels(), models):
         label.set_color(COLORS[model])
     bar = fig.colorbar(image, ax=ax, orientation="horizontal", fraction=0.075, pad=0.29, aspect=36)
     bar.outline.set_visible(False)
@@ -84,7 +92,7 @@ def heatmap(report):
 
 def by_constraint(report):
     fig, ax = canvas("Individual constraint failures",
-                     "All models combined. Each label gives the failed and applicable counts.")
+                     "Each label gives the failed and applicable counts across the evaluated replies.")
     fig.subplots_adjust(left=0.19)
     rules = sorted(LABELS, key=lambda k: -report["constraint_failures"][k]["percent"])
     counts = [report["constraint_failures"][k] for k in rules]
@@ -101,15 +109,18 @@ def by_constraint(report):
 FIGURES = {"stacking": stacking, "overall": performance, "heatmap": heatmap, "constraint_failures": by_constraint}
 
 
-def main():
-    report = summarize()
-    write_summary(report)
-    directory = RESULTS / "figures"
-    directory.mkdir(exist_ok=True)
+def write_figures(report, directory):
+    directory.mkdir(parents=True, exist_ok=True)
     for name, draw in FIGURES.items():
         fig = draw(report)
         fig.savefig(directory / (name + ".png"), dpi=300, facecolor="white")
         plt.close(fig)
+
+
+def main():
+    report = summarize()
+    write_summary(report)
+    write_figures(report, RESULTS / "figures")
 
 
 if __name__ == "__main__":

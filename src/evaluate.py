@@ -56,12 +56,16 @@ def failures(rows):
 
 
 def summarize(raw=RESULTS / "raw"):
-    expected = {(c["task_id"], c["level"]): c for c in cases()}
-    if set(expected) != {(task, level) for task in range(1, 11) for level in range(1, 6)}:
-        raise ValueError("Unexpected task or level coverage in dataset")
     files = {m: raw / (m.replace(":", "_") + "_negative.jsonl") for m in MODELS}
     if set(raw.glob("*.jsonl")) != set(files.values()):
         raise ValueError("Expected exactly one final JSONL for each pilot model")
+    return summarize_files(files)
+
+
+def summarize_files(files):
+    expected = {(c["task_id"], c["level"]): c for c in cases()}
+    if set(expected) != {(task, level) for task in range(1, 11) for level in range(1, 6)}:
+        raise ValueError("Unexpected task or level coverage in dataset")
     models = {}
     all_rows = []
     for model, path in files.items():

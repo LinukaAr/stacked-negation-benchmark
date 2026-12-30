@@ -8,6 +8,8 @@ import urllib.request
 from datetime import datetime
 
 from .constraints import MODELS, OPTIONS, ROOT, cases, score
+from .evaluate import summarize_files
+from .visualize import write_figures
 
 
 def generate(model, prompt):
@@ -37,6 +39,9 @@ def run(model, output):
             record = dict(row, **result, **score(row, result["response"]),
                           requested_model=model, run_type="negative", run_id=stamp)
             print(json.dumps(record, ensure_ascii=False), file=log, flush=True)
+    figure_dir = output / "figures" / stamp
+    write_figures(summarize_files({model: path}), figure_dir)
+    print(f"Saved figures to {figure_dir}")
     return path
 
 

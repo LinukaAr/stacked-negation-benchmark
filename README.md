@@ -21,8 +21,6 @@ For the Friday coding workshop notice, level 1 prohibits uppercase letters. Leve
 
 ## Results
 
-![Hard Satisfaction Rate across five constraint levels for all three models](results/figures/stacking.png)
-
 **Hard Satisfaction Rate (HSR)** is the percentage of replies passing every active rule. **Soft Satisfaction Rate (SSR)** averages the fraction of active rules passed in each reply, giving every reply equal weight. Joint satisfaction requires both the hard pass and both required words.
 
 | Model | Hard passes | HSR | SSR | Required words | Joint | HSR change, L5 − L1 |
@@ -31,19 +29,15 @@ For the Friday coding workshop notice, level 1 prohibits uppercase letters. Leve
 | Llama 3.2 3B | 38/50 | 76% | 90.0% | 100% | 76% | -10 pp |
 | Gemma 3 4B | 33/50 | 66% | 86.7% | 100% | 66% | -30 pp |
 
-![Failure percentage by model and constraint, using only replies where each rule applied](results/figures/heatmap.png)
-
 - All three models passed 80% of level 1 prompts. At level 5, Llama passed 70%, Gemma 50% and Qwen 20%.
 - The digit restriction failed in 44 of 90 applicable replies (48.9%), the highest failure rate of the five rules.
 - All 90 replies subject to the exclamation-mark restriction satisfied it.
-
-[Overall performance](results/figures/overall.png) · [Failure counts and denominators](results/figures/constraint_failures.png)
 
 [Raw replies](results/raw/) · [Summary JSON](results/summary.json) · [Level summary CSV](results/summary.csv) · [Experiment notes](results/experiment_notes.md)
 
 ## Quick Start
 
-With Python 3.13, regenerate the summaries and four 300 DPI figures from the included replies.
+With Python 3.13, regenerate the pilot summaries and four local figures from the included replies. The charts, including the heatmap, are written to `results/figures/`.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -51,7 +45,7 @@ python -m src.visualize
 python -m unittest discover -s tests
 ```
 
-For a separate benchmark run, start Ollama with the matching model build installed. New replies go into `runs/`.
+For a separate benchmark run, start Ollama with the matching model build installed. Replies are saved in `runs/`. After all 50 replies are validated, the runner automatically generates four charts for that run in `runs/figures/<run_id>/`.
 
 ```sh
 python -m src.benchmark --model llama3.2:3b

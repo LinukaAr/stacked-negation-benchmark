@@ -61,6 +61,8 @@ class PilotTests(unittest.TestCase):
             path = benchmark.run(model, Path(folder))
             rows = validate(path, model, {(c["task_id"], c["level"]): c for c in cases()})
             self.assertEqual(len(rows), 50)
+            figures = Path(folder) / "figures" / rows[0]["run_id"]
+            self.assertEqual({p.stem for p in figures.glob("*.png")}, set(visualize.FIGURES))
 
     def test_summaries_and_denominators(self):
         self.assertEqual(self.report, json.loads((RESULTS / "summary.json").read_bytes()))
