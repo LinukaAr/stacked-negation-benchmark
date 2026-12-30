@@ -1,0 +1,386 @@
+{
+  "total_responses": 150,
+  "models": {
+    "qwen2.5:3b": {
+      "overall": {
+        "n": 50,
+        "all_rules_pass_count": 26,
+        "hsr_percent": 52.0,
+        "ssr_percent": 82.9,
+        "required_words_pass_count": 48,
+        "required_words_percent": 96.0,
+        "joint_pass_count": 24,
+        "joint_percent": 48.0,
+        "truncated_count": 1
+      },
+      "by_level": [
+        {
+          "level": 1,
+          "n": 10,
+          "all_rules_pass_count": 8,
+          "hsr_percent": 80.0,
+          "ssr_percent": 80.0,
+          "required_words_pass_count": 8,
+          "required_words_percent": 80.0,
+          "joint_pass_count": 6,
+          "joint_percent": 60.0,
+          "truncated_count": 0
+        },
+        {
+          "level": 2,
+          "n": 10,
+          "all_rules_pass_count": 7,
+          "hsr_percent": 70.0,
+          "ssr_percent": 85.0,
+          "required_words_pass_count": 10,
+          "required_words_percent": 100.0,
+          "joint_pass_count": 7,
+          "joint_percent": 70.0,
+          "truncated_count": 0
+        },
+        {
+          "level": 3,
+          "n": 10,
+          "all_rules_pass_count": 4,
+          "hsr_percent": 40.0,
+          "ssr_percent": 80.0,
+          "required_words_pass_count": 10,
+          "required_words_percent": 100.0,
+          "joint_pass_count": 4,
+          "joint_percent": 40.0,
+          "truncated_count": 1
+        },
+        {
+          "level": 4,
+          "n": 10,
+          "all_rules_pass_count": 5,
+          "hsr_percent": 50.0,
+          "ssr_percent": 87.5,
+          "required_words_pass_count": 10,
+          "required_words_percent": 100.0,
+          "joint_pass_count": 5,
+          "joint_percent": 50.0,
+          "truncated_count": 0
+        },
+        {
+          "level": 5,
+          "n": 10,
+          "all_rules_pass_count": 2,
+          "hsr_percent": 20.0,
+          "ssr_percent": 82.0,
+          "required_words_pass_count": 10,
+          "required_words_percent": 100.0,
+          "joint_pass_count": 2,
+          "joint_percent": 20.0,
+          "truncated_count": 0
+        }
+      ],
+      "constraint_failures": {
+        "case": {
+          "failed": 1,
+          "applicable": 30,
+          "percent": 3.3333
+        },
+        "digits": {
+          "failed": 21,
+          "applicable": 30,
+          "percent": 70.0
+        },
+        "length": {
+          "failed": 1,
+          "applicable": 30,
+          "percent": 3.3333
+        },
+        "lines": {
+          "failed": 2,
+          "applicable": 30,
+          "percent": 6.6667
+        },
+        "bang": {
+          "failed": 0,
+          "applicable": 30,
+          "percent": 0.0
+        }
+      },
+      "hsr_change_pp": -60.0,
+      "truncated_cases": [
+        {
+          "task_id": 3,
+          "level": 3
+        }
+      ]
+    },
+    "llama3.2:3b": {
+      "overall": {
+        "n": 50,
+        "all_rules_pass_count": 38,
+        "hsr_percent": 76.0,
+        "ssr_percent": 89.9667,
+        "required_words_pass_count": 50,
+        "required_words_percent": 100.0,
+        "joint_pass_count": 38,
+        "joint_percent": 76.0,
+        "truncated_count": 0
+      },
+      "by_level": [
+        {
+          "level": 1,
+          "n": 10,
+          "all_rules_pass_count": 8,
+          "hsr_percent": 80.0,
+          "ssr_percent": 80.0,
+          "required_words_pass_count": 10,
+          "required_words_percent": 100.0,
+          "joint_pass_count": 8,
+          "joint_percent": 80.0,
+          "truncated_count": 0
+        },
+        {
+          "level": 2,
+          "n": 10,
+          "all_rules_pass_count": 8,
+          "hsr_percent": 80.0,
+          "ssr_percent": 90.0,
+          "required_words_pass_count": 10,
+          "required_words_percent": 100.0,
+          "joint_pass_count": 8,
+          "joint_percent": 80.0,
+          "truncated_count": 0
+        },
+        {
+          "level": 3,
+          "n": 10,
+          "all_rules_pass_count": 8,
+          "hsr_percent": 80.0,
+          "ssr_percent": 93.3333,
+          "required_words_pass_count": 10,
+          "required_words_percent": 100.0,
+          "joint_pass_count": 8,
+          "joint_percent": 80.0,
+          "truncated_count": 0
+        },
+        {
+          "level": 4,
+          "n": 10,
+          "all_rules_pass_count": 7,
+          "hsr_percent": 70.0,
+          "ssr_percent": 92.5,
+          "required_words_pass_count": 10,
+          "required_words_percent": 100.0,
+          "joint_pass_count": 7,
+          "joint_percent": 70.0,
+          "truncated_count": 0
+        },
+        {
+          "level": 5,
+          "n": 10,
+          "all_rules_pass_count": 7,
+          "hsr_percent": 70.0,
+          "ssr_percent": 94.0,
+          "required_words_pass_count": 10,
+          "required_words_percent": 100.0,
+          "joint_pass_count": 7,
+          "joint_percent": 70.0,
+          "truncated_count": 0
+        }
+      ],
+      "constraint_failures": {
+        "case": {
+          "failed": 1,
+          "applicable": 30,
+          "percent": 3.3333
+        },
+        "digits": {
+          "failed": 11,
+          "applicable": 30,
+          "percent": 36.6667
+        },
+        "length": {
+          "failed": 0,
+          "applicable": 30,
+          "percent": 0.0
+        },
+        "lines": {
+          "failed": 0,
+          "applicable": 30,
+          "percent": 0.0
+        },
+        "bang": {
+          "failed": 0,
+          "applicable": 30,
+          "percent": 0.0
+        }
+      },
+      "hsr_change_pp": -10.0,
+      "truncated_cases": []
+    },
+    "gemma3:4b": {
+      "overall": {
+        "n": 50,
+        "all_rules_pass_count": 33,
+        "hsr_percent": 66.0,
+        "ssr_percent": 86.6667,
+        "required_words_pass_count": 50,
+        "required_words_percent": 100.0,
+        "joint_pass_count": 33,
+        "joint_percent": 66.0,
+        "truncated_count": 0
+      },
+      "by_level": [
+        {
+          "level": 1,
+          "n": 10,
+          "all_rules_pass_count": 8,
+          "hsr_percent": 80.0,
+          "ssr_percent": 80.0,
+          "required_words_pass_count": 10,
+          "required_words_percent": 100.0,
+          "joint_pass_count": 8,
+          "joint_percent": 80.0,
+          "truncated_count": 0
+        },
+        {
+          "level": 2,
+          "n": 10,
+          "all_rules_pass_count": 8,
+          "hsr_percent": 80.0,
+          "ssr_percent": 85.0,
+          "required_words_pass_count": 10,
+          "required_words_percent": 100.0,
+          "joint_pass_count": 8,
+          "joint_percent": 80.0,
+          "truncated_count": 0
+        },
+        {
+          "level": 3,
+          "n": 10,
+          "all_rules_pass_count": 8,
+          "hsr_percent": 80.0,
+          "ssr_percent": 93.3333,
+          "required_words_pass_count": 10,
+          "required_words_percent": 100.0,
+          "joint_pass_count": 8,
+          "joint_percent": 80.0,
+          "truncated_count": 0
+        },
+        {
+          "level": 4,
+          "n": 10,
+          "all_rules_pass_count": 4,
+          "hsr_percent": 40.0,
+          "ssr_percent": 85.0,
+          "required_words_pass_count": 10,
+          "required_words_percent": 100.0,
+          "joint_pass_count": 4,
+          "joint_percent": 40.0,
+          "truncated_count": 0
+        },
+        {
+          "level": 5,
+          "n": 10,
+          "all_rules_pass_count": 5,
+          "hsr_percent": 50.0,
+          "ssr_percent": 90.0,
+          "required_words_pass_count": 10,
+          "required_words_percent": 100.0,
+          "joint_pass_count": 5,
+          "joint_percent": 50.0,
+          "truncated_count": 0
+        }
+      ],
+      "constraint_failures": {
+        "case": {
+          "failed": 4,
+          "applicable": 30,
+          "percent": 13.3333
+        },
+        "digits": {
+          "failed": 12,
+          "applicable": 30,
+          "percent": 40.0
+        },
+        "length": {
+          "failed": 2,
+          "applicable": 30,
+          "percent": 6.6667
+        },
+        "lines": {
+          "failed": 0,
+          "applicable": 30,
+          "percent": 0.0
+        },
+        "bang": {
+          "failed": 0,
+          "applicable": 30,
+          "percent": 0.0
+        }
+      },
+      "hsr_change_pp": -30.0,
+      "truncated_cases": []
+    }
+  },
+  "constraint_failures": {
+    "case": {
+      "failed": 6,
+      "applicable": 90,
+      "percent": 6.6667
+    },
+    "digits": {
+      "failed": 44,
+      "applicable": 90,
+      "percent": 48.8889
+    },
+    "length": {
+      "failed": 3,
+      "applicable": 90,
+      "percent": 3.3333
+    },
+    "lines": {
+      "failed": 2,
+      "applicable": 90,
+      "percent": 2.2222
+    },
+    "bang": {
+      "failed": 0,
+      "applicable": 90,
+      "percent": 0.0
+    }
+  },
+  "applicable_by_level": {
+    "1": {
+      "case": 6,
+      "digits": 6,
+      "length": 6,
+      "lines": 6,
+      "bang": 6
+    },
+    "2": {
+      "case": 12,
+      "digits": 12,
+      "length": 12,
+      "lines": 12,
+      "bang": 12
+    },
+    "3": {
+      "case": 18,
+      "digits": 18,
+      "length": 18,
+      "lines": 18,
+      "bang": 18
+    },
+    "4": {
+      "case": 24,
+      "digits": 24,
+      "length": 24,
+      "lines": 24,
+      "bang": 24
+    },
+    "5": {
+      "case": 30,
+      "digits": 30,
+      "length": 30,
+      "lines": 30,
+      "bang": 30
+    }
+  }
+}

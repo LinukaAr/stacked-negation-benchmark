@@ -1,0 +1,82 @@
+[
+  {
+    "task_id": 1,
+    "task": "Write a campus notice about 3 free coding workshops on Friday!",
+    "required": [
+      "coding",
+      "friday"
+    ]
+  },
+  {
+    "task_id": 2,
+    "task": "Invite students to a library tour on Monday at 2 pm!",
+    "required": [
+      "library",
+      "monday"
+    ]
+  },
+  {
+    "task_id": 3,
+    "task": "Draft a reminder to return 4 borrowed books by Tuesday.",
+    "required": [
+      "books",
+      "tuesday"
+    ]
+  },
+  {
+    "task_id": 4,
+    "task": "Announce a 2 hour robotics meetup in the garden on Saturday!",
+    "required": [
+      "robotics",
+      "garden"
+    ]
+  },
+  {
+    "task_id": 5,
+    "task": "Write a welcome message for the 6 new members of the chess club.",
+    "required": [
+      "chess",
+      "club"
+    ]
+  },
+  {
+    "task_id": 6,
+    "task": "Draft a service update about 2 delayed buses to the museum.",
+    "required": [
+      "buses",
+      "museum"
+    ]
+  },
+  {
+    "task_id": 7,
+    "task": "Promote a free music concert in the park with 3 bands!",
+    "required": [
+      "music",
+      "park"
+    ]
+  },
+  {
+    "task_id": 8,
+    "task": "Summarise the plan to plant 8 trees near the school on Sunday.",
+    "required": [
+      "trees",
+      "school"
+    ]
+  },
+  {
+    "task_id": 9,
+    "task": "Invite families to a beach cleanup on Saturday at 7 am!",
+    "required": [
+      "beach",
+      "saturday"
+    ]
+  },
+  {
+    "task_id": 10,
+    "task": "Draft a reminder about the design contest deadline in 5 days.",
+    "required": [
+      "design",
+      "deadline"
+    ]
+  }
+]
