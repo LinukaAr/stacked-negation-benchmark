@@ -1,11 +1,21 @@
+# Python
 __pycache__/
 *.py[cod]
 .venv/
 .pytest_cache/
+
+# Benchmark output
+/runs/
+/results/figures/
+
+# Local configuration and credentials
 .env
 .env.*
 *.pem
 *.key
+/.aws/
+
+# Editor, tool and temporary files
 *.log
 *.tmp
 .vscode/
@@ -14,13 +24,3 @@ __pycache__/
 /.github/modernize/
 /.codex/
 /.agents/
-/.aws/
-/STACKED_ONLY.md
-/CODEX_HANDOFF.md
-/IPD_TODO.md
-/stacked_start.py
-/resume_stacked.py
-/*.jsonl
-/*.zip
-/runs/
-/results/figures/
