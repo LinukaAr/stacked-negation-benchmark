@@ -23,15 +23,33 @@ For the Friday coding workshop notice, level 1 prohibits uppercase letters. Leve
 
 **Hard Satisfaction Rate (HSR)** is the percentage of replies passing every active rule. **Soft Satisfaction Rate (SSR)** averages the fraction of active rules passed in each reply, giving every reply equal weight. Joint satisfaction requires both the hard pass and both required words.
 
+![Hard satisfaction rate across one to five rules. All three models start at 80%. At five rules, Llama reaches 70%, Gemma 50% and Qwen 20%.](docs/figures/stacking.png)
+
 | Model | Hard passes | HSR | SSR | Required words | Joint | HSR change, L5 − L1 |
 |---|---:|---:|---:|---:|---:|---:|
 | Qwen 2.5 3B | 26/50 | 52% | 82.9% | 96% | 48% | -60 pp |
 | Llama 3.2 3B | 38/50 | 76% | 90.0% | 100% | 76% | -10 pp |
 | Gemma 3 4B | 33/50 | 66% | 86.7% | 100% | 66% | -30 pp |
 
+<details>
+<summary>Overall hard satisfaction rate by model</summary>
+
+![Overall hard satisfaction rate across 50 replies per model. Llama passes 76%, Gemma 66% and Qwen 52%.](docs/figures/overall.png)
+
+</details>
+
+![Heatmap of failure rates for each active rule. Decimal digits are the most frequently violated restriction for all three models.](docs/figures/heatmap.png)
+
 - All three models passed 80% of level 1 prompts. At level 5, Llama passed 70%, Gemma 50% and Qwen 20%.
 - The digit restriction failed in 44 of 90 applicable replies (48.9%), the highest failure rate of the five rules.
 - All 90 replies subject to the exclamation-mark restriction satisfied it.
+
+<details>
+<summary>Failure counts and sample sizes for each rule</summary>
+
+![Failures among 90 applicable replies per rule. The digit restriction accounts for 44 failures, lowercase for six, the word limit for three, the single-line rule for two and the exclamation-mark rule for zero.](docs/figures/constraint_failures.png)
+
+</details>
 
 [Raw replies](results/raw/) · [Summary JSON](results/summary.json) · [Level summary CSV](results/summary.csv) · [Experiment notes](results/experiment_notes.md)
 
